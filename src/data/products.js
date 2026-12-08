@@ -7,3 +7,4 @@ export const products = [
   { id: 6, name: 'Sneakers', emoji: '👟', price: 1250, rating: 4.6, stock: 18, added: 2, variants: ['White', 'Black'] },
   { id: 7, name: 'Desk Lamp', emoji: '💡', price: 350, rating: 4.1, stock: 40, added: 1, variants: ['Warm', 'Cool'] },
 ]
+--
