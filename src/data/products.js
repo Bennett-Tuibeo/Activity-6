@@ -1,4 +1,5 @@
 export const products = [
+  { id: 1, name: 'LEGO® Creativity Clog', emoji: '🩴', images: { Black: '/BlackCroc.png', White: '/WhiteCroc.png' }, price: 5595, rating: 5, stock: 67, added: 6, variants: ['Black', 'White'] },
   { id: 2, name: 'Wireless Earbuds', emoji: '🎧', price: 899, rating: 4.8, stock: 25, added: 6, variants: ['Black', 'White', 'Pink'] },
   { id: 3, name: 'Smart Watch', emoji: '⌚', price: 1499, rating: 4.5, stock: 12, added: 5, variants: ['Black', 'Silver'] },
   { id: 4, name: 'Phone Case', emoji: '📱', price: 199, rating: 4.2, stock: 80, added: 4, variants: ['Clear', 'Pink', 'Blue'] },

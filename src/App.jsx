@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { products } from './data/products'
 import Home from './components/Home'
+import LoadingScreen from './components/LoadingScreen'
 
 function App() {
+  const [started, setStarted] = useState(false)
   const [search, setSearch] = useState('')
   const [sortBy, setSortBy] = useState('New')
 
@@ -15,10 +17,12 @@ function App() {
 
   const visible = sorted.filter((p) => p.name.toLowerCase().includes(search.toLowerCase()))
 
+  if (!started) return <LoadingScreen onStart={() => setStarted(true)} />
+
   return (
-    <div className="mx-auto min-h-screen max-w-md bg-gray-100">
-      <Home products={visible} search={search} onSearch={setSearch} sortBy={sortBy} onSort={setSortBy} />
-    </div>
+      <div className="mx-auto min-h-screen max-w-md bg-gray-100">
+        <Home products={visible} search={search} onSearch={setSearch} sortBy={sortBy} onSort={setSortBy} />
+      </div>
   )
 }
 
