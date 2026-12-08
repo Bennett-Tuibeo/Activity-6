@@ -1,8 +1,14 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 function Carousel({ slides }) {
   const [index, setIndex] = useState(0)
   const slide = slides[index]
+
+  // useEffect: slide automatically every 4 seconds, and stop the timer when the carousel is removed
+  useEffect(() => {
+    const timer = setInterval(() => setIndex((i) => (i + 1) % slides.length), 4000)
+    return () => clearInterval(timer)
+  }, [slides.length])
 
   const next = () => setIndex((index + 1) % slides.length)
   const prev = () => setIndex((index - 1 + slides.length) % slides.length)
