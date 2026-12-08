@@ -5,6 +5,7 @@ import LoadingScreen from './components/LoadingScreen'
 import CartView from './components/CartView'
 import BottomNav from './components/BottomNav'
 import Toast from './components/Toast'
+import ProductPage from './components/ProductPage'
 
 function App() {
   const [started, setStarted] = useState(false)
@@ -13,7 +14,9 @@ function App() {
   const [sortBy, setSortBy] = useState('New')
   const [cart, setCart] = useState([])
   const [toast, setToast] = useState('')
+  const [selected, setSelected] = useState(null)
 
+  // useMemo: only sort and filter again when search or sortBy changes
   const visible = useMemo(() => {
     const sorted = [...products].sort((a, b) => {
       if (sortBy === 'Price Ascending') return a.price - b.price
@@ -36,6 +39,7 @@ function App() {
       setCart([...cart, { key, name: product.name, emoji: product.emoji, image, price: product.price, variant, qty, checked: true }])
     }
 
+    setSelected(null)
     setToast(product.name + ' added to cart')
     setTimeout(() => setToast(''), 2000)
   }
@@ -53,11 +57,13 @@ function App() {
 
   return (
       <div className="mx-auto min-h-screen max-w-md bg-gray-100 pb-40">
-        {tab === 'home' && (
-            <Home products={visible} search={search} onSearch={setSearch} sortBy={sortBy} onSort={setSortBy} onAdd={addToCart} />
+        {selected && <ProductPage product={selected} onBack={() => setSelected(null)} onAdd={addToCart} />}
+
+        {!selected && tab === 'home' && (
+            <Home products={visible} search={search} onSearch={setSearch} sortBy={sortBy} onSort={setSortBy} onOpen={setSelected} />
         )}
 
-        {tab === 'cart' && <CartView cart={cart} onToggle={toggleItem} onToggleAll={toggleAll} onRemove={removeItem} />}
+        {!selected && tab === 'cart' && <CartView cart={cart} onToggle={toggleItem} onToggleAll={toggleAll} onRemove={removeItem} />}
 
         {toast && <Toast message={toast} />}
 

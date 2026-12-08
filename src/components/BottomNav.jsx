@@ -1,8 +1,8 @@
 const tabs = [
   { id: 'home', icon: '🏠', label: 'Home' },
-  { id: 'chat', icon: '💬', label: 'Chat', badge: 3 },
+  { id: 'chat', icon: '💬', label: 'Chat', badge: 6 }, //haha 67
   { id: 'cart', icon: '🛒', label: 'Cart' },
-  { id: 'bell', icon: '🔔', label: 'Alerts', badge: 2 },
+  { id: 'bell', icon: '🔔', label: 'Alerts', badge: 7 },
   { id: 'profile', icon: '👤', label: 'Me' },
 ]
 

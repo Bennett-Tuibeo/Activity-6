@@ -4,7 +4,7 @@ import { banners } from '../data/banners'
 
 const sortOptions = ['New', 'Price Ascending', 'Price Descending', 'Rating']
 
-function Home({ products, search, onSearch, sortBy, onSort, onAdd }) {
+function Home({ products, search, onSearch, sortBy, onSort, onOpen }) {
   return (
     <div>
       <div className="bg-linear-to-r from-pink-500 to-orange-400 p-4">
@@ -37,7 +37,7 @@ function Home({ products, search, onSearch, sortBy, onSort, onAdd }) {
 
       <div className="grid grid-cols-2 gap-3 px-4">
         {products.map((p) => (
-          <ProductCard key={p.id} product={p} onAdd={onAdd} />
+          <ProductCard key={p.id} product={p} onOpen={onOpen} />
         ))}
       </div>
     </div>
